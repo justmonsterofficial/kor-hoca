@@ -1,11 +1,11 @@
-# KÖR HOCA v3.1.1
+# KÖR HOCA v3.2.0
 
 Rizeli, mizahı hafif ama denetimi ciddi Blender referans kontrol ajanı. Ana modelleme ajanından ayrı çalışır; mesh'i değiştirmez.
 
 ## 3.1.0
 
 - Script düzeyinde `GREEN / AMBER / RED` kararı, ayrı `shape_*` ve `frame_*` metrikleri.
-- GLB/GLTF girdisi: `blender -b --factory-startup --python scripts/capture_views.py -- --input model.glb --output-dir round-01`
+- GLB/GLTF girdisi: `blender -b --factory-startup --python skills/kor-hoca/scripts/capture_views.py -- --input model.glb --output-dir round-01`
 - Gerçek Blender testleri: `KOR_HOCA_BLENDER=/path/to/blender python -m unittest discover -s tests` (Blender yoksa `skipped`).
 
 ## 3.0.0
@@ -53,13 +53,13 @@ Plugin skill:
 Ön kontrol:
 
 ```bash
-python scripts/doctor.py --reference references/front.png --blend models/asset.blend
+python skills/kor-hoca/scripts/doctor.py --reference references/front.png --blend models/asset.blend
 ```
 
 Çoklu görünüş karşılaştırma (önce `capture_views.py` ile render adayları üretilir):
 
 ```bash
-python scripts/compare_multiview.py --render-dir kor-hoca/round-01 \
+python skills/kor-hoca/scripts/compare_multiview.py --render-dir kor-hoca/round-01 \
   --output-dir kor-hoca/round-01/multiview \
   --view front=references/front.png --view side=references/side.png --view back=references/back.png
 ```
@@ -67,31 +67,31 @@ python scripts/compare_multiview.py --render-dir kor-hoca/round-01 \
 Tüm kamera adaylarının kontakt sayfası:
 
 ```bash
-python scripts/make_contact_sheet.py --render-dir kor-hoca/round-01 --output kor-hoca/round-01/contact-sheet.png
+python skills/kor-hoca/scripts/make_contact_sheet.py --render-dir kor-hoca/round-01 --output kor-hoca/round-01/contact-sheet.png
 ```
 
 Blender mesh denetimi:
 
 ```bash
-blender -b models/asset.blend --python scripts/mesh_audit.py -- --output kor-hoca/round-01/mesh-audit.json
+blender -b models/asset.blend --python skills/kor-hoca/scripts/mesh_audit.py -- --output kor-hoca/round-01/mesh-audit.json
 ```
 
 Revizyon gerileme denetimi:
 
 ```bash
-python scripts/revision_guard.py --previous round-01/analysis/report.json --current round-02/analysis/report.json --threshold 2
+python skills/kor-hoca/scripts/revision_guard.py --previous round-01/analysis/report.json --current round-02/analysis/report.json --threshold 2
 ```
 
 HTML raporu:
 
 ```bash
-python scripts/build_html_report.py --report round-02/analysis/report.json --output round-02/analysis/index.html
+python skills/kor-hoca/scripts/build_html_report.py --report round-02/analysis/report.json --output round-02/analysis/index.html
 ```
 
 İlerleme grafiği:
 
 ```bash
-python scripts/track_progress.py --reports round-01/analysis/report.json round-02/analysis/report.json --output-dir kor-hoca/progress
+python skills/kor-hoca/scripts/track_progress.py --reports round-01/analysis/report.json round-02/analysis/report.json --output-dir kor-hoca/progress
 ```
 
 ## Kalite kararı
@@ -106,5 +106,5 @@ Siluet karşılaştırması nesne maskesini kadraja göre kırpar, ortalar ve sa
 Kaynak izi / run manifest:
 
 ```bash
-python scripts/run_manifest.py --reference references/front.png --blend models/asset.blend --render-dir kor-hoca/round-01 --report kor-hoca/round-01/analysis/report.json --output kor-hoca/round-01/run-manifest.json
+python skills/kor-hoca/scripts/run_manifest.py --reference references/front.png --blend models/asset.blend --render-dir kor-hoca/round-01 --report kor-hoca/round-01/analysis/report.json --output kor-hoca/round-01/run-manifest.json
 ```

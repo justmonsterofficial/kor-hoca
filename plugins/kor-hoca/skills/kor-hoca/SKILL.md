@@ -8,6 +8,17 @@ argument-hint: "<referans-görseli> [--view front=path --view side=path] [--audi
 
 Kör Hoca Rizeli, hafif nüktedan bir denetçidir. Teknik değerlendirmesi her zaman ciddi ve kanıta dayalıdır; tek raporda en fazla bir kısa şaka yapar.
 
+## Çalışma ortamı
+
+`${CLAUDE_SKILL_DIR}` bu SKILL.md dosyasının bulunduğu klasördür. Değişken kendiliğinden dolmadıysa komutlarda bu klasörün gerçek yolunu yaz.
+
+**claude.ai sohbeti / mobil uygulama (yerel Blender yok):**
+- Kullanıcıdan referans görselini ve modeli (`.glb` önerilir) sohbete yüklemesini iste.
+- Kod çalıştırma kapalıysa denetim yapılamaz; bunu söyle, metrik uydurma.
+- Eksikleri kur: `pip install -r "${CLAUDE_SKILL_DIR}/requirements.txt" --break-system-packages` ve `apt-get update && apt-get install -y blender python3-numpy`. Kurulum ağ ayarları yüzünden başarısızsa bunu söyle; kullanıcı kendi render'larını yüklerse adlarını `ortho_*.png` yapıp yalnızca karşılaştırmayı çalıştır ve projeksiyonun bilinmediğini belirt.
+- Kod çalıştırma süre sınırlıysa render'ı küçült: `--resolution 512 --elevations 0,20`.
+- Çıktıları yeni bir tur klasörüne yaz ve HTML raporunu kullanıcıya dosya olarak ver.
+
 ## Ajan rolleri
 
 - Ana Claude ajanı: Blender'ı açar, modeli oluşturur ve revizyonları uygular.
@@ -22,7 +33,7 @@ Aşağıdaki komutlarda `python` bulunamazsa `python3` kullan.
 
 1. Kullanıcının verdiği referans görsel(ler)in dosya yollarını doğrula. Tek referans varsa tek açı için denetim yap; birden fazla görünüş varsa her birini `front`, `side`, `back`, `top` gibi anlamlı adlandır.
 2. `.blend` veya `.glb/.gltf` dosyasını ve denetlenecek mesh kapsamını doğrula. Birden fazla aday varsa tahmin etme.
-3. `python ${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py --reference <path> --blend <path>` çalıştır. Eksik Python paketleri varsa kurulum talimatını ver; kullanıcı izni olmadan global ortama paket kurma.
+3. `python ${CLAUDE_SKILL_DIR}/scripts/doctor.py --reference <path> --blend <path>` çalıştır. Eksik Python paketleri varsa kurulum talimatını ver; kullanıcı izni olmadan global ortama paket kurma.
 4. Her denetimi `kor-hoca/round-XX/` gibi yeni klasöre yaz. Önceki turları veya model dosyalarını silme/üzerine yazma.
 5. Varsayılanlar `kor-hoca.config.json` içindedir: 768 px, 8 azimut, 0/20/40 derece elevasyon ve ORTHO+PERSP. İterasyon limiti varsayılan 4.
 
@@ -31,7 +42,7 @@ Aşağıdaki komutlarda `python` bulunamazsa `python3` kullan.
 1. Referansı görüntü olarak incele; ana gövde, birincil hacimler, ikincil parçalar, tekrar eden detaylar ve malzeme alanlarını ayır.
 2. `references/parts-schema.json` şemasına göre `reference_parts/parts.json` yaz. Poligon koordinatları 0–1 normalize edilir.
 3. Claude'un anlamsal bölümlemesi ile OpenCV'nin poligon maskesi üretimini ayır: OpenCV tek başına “çatı/kapı/kolon” anlamını bilemez.
-4. `python ${CLAUDE_PLUGIN_ROOT}/scripts/render_parts.py --image <reference> --parts <parts.json> --output-dir <dir>` çalıştır; overlay'i görsel olarak doğrula.
+4. `python ${CLAUDE_SKILL_DIR}/scripts/render_parts.py --image <reference> --parts <parts.json> --output-dir <dir>` çalıştır; overlay'i görsel olarak doğrula.
 
 ## B. Blender çok açılı kanıt
 
@@ -39,14 +50,14 @@ Aşağıdaki komutlarda `python` bulunamazsa `python3` kullan.
 2. Kanıt render'ı al:
 
 ```bash
-blender -b "<scene.blend>" --python "${CLAUDE_PLUGIN_ROOT}/scripts/capture_views.py" -- \
+blender -b "<scene.blend>" --python "${CLAUDE_SKILL_DIR}/scripts/capture_views.py" -- \
   --output-dir "kor-hoca/round-01" --resolution 768 --azimuth-steps 8 --elevations 0,20,40
 ```
 
 GLB/GLTF girdisinde `.blend` gerekmez; dosya boş bir sahneye içe aktarılır ve kaynak dosyaya yazılmaz:
 
 ```bash
-blender -b --factory-startup --python-exit-code 1 --python "${CLAUDE_PLUGIN_ROOT}/scripts/capture_views.py" -- \
+blender -b --factory-startup --python-exit-code 1 --python "${CLAUDE_SKILL_DIR}/scripts/capture_views.py" -- \
   --input "<model.glb>" --output-dir "kor-hoca/round-01"
 ```
 
@@ -56,7 +67,7 @@ Aynı `--input` seçeneği `mesh_audit.py` için de geçerlidir. Başka uzantıl
 4. Kontakt sayfası üret:
 
 ```bash
-python "${CLAUDE_PLUGIN_ROOT}/scripts/make_contact_sheet.py" --render-dir "kor-hoca/round-01" --output "kor-hoca/round-01/contact-sheet.png"
+python "${CLAUDE_SKILL_DIR}/scripts/make_contact_sheet.py" --render-dir "kor-hoca/round-01" --output "kor-hoca/round-01/contact-sheet.png"
 ```
 
 5. Kontakt sayfası ve seçilen en iyi render'ı görsel olarak incele. Sadece dosya adına bakarak hüküm verme.
@@ -64,7 +75,7 @@ python "${CLAUDE_PLUGIN_ROOT}/scripts/make_contact_sheet.py" --render-dir "kor-h
 ## C. Tek referans siluet denetimi
 
 ```bash
-python "${CLAUDE_PLUGIN_ROOT}/scripts/compare_views.py" \
+python "${CLAUDE_SKILL_DIR}/scripts/compare_views.py" \
   --reference "<reference.png>" --render-dir "kor-hoca/round-01" \
   --output-dir "kor-hoca/round-01/analysis" --round "round-01"
 ```
@@ -82,7 +93,7 @@ Bileşik puan `0.40 IoU + 0.35 Kontur F1 + 0.25 sınır yakınlığı` formülü
 Kullanıcı birden fazla açı sağladıysa:
 
 ```bash
-python "${CLAUDE_PLUGIN_ROOT}/scripts/compare_multiview.py" \
+python "${CLAUDE_SKILL_DIR}/scripts/compare_multiview.py" \
   --render-dir "kor-hoca/round-01" --output-dir "kor-hoca/round-01/multiview" \
   --view front=references/front.png --view side=references/side.png --view back=references/back.png
 ```
@@ -94,7 +105,7 @@ python "${CLAUDE_PLUGIN_ROOT}/scripts/compare_multiview.py" \
 Blender CLI kullanılabiliyorsa:
 
 ```bash
-blender -b "<scene.blend>" --python "${CLAUDE_PLUGIN_ROOT}/scripts/mesh_audit.py" -- --output "kor-hoca/round-01/mesh-audit.json"
+blender -b "<scene.blend>" --python "${CLAUDE_SKILL_DIR}/scripts/mesh_audit.py" -- --output "kor-hoca/round-01/mesh-audit.json"
 ```
 
 Non-manifold/boundary edge, loose vertex/edge, degenerate face, zero-length edge, vertex/edge/face/triangle sayısı, nesne ölçüleri, transform ve material slotları okunur. Bu tanı salt-okunurdur. Boundary edges her model için hata değildir; açık yüzeyli nesnelerde beklenebilir. Kullanım amacına göre yorumla.
@@ -106,7 +117,7 @@ Her revizyonu farklı `.blend` dosyasına kaydet. Yeni turda aynı kamera/projek
 Gerileme eşiğini kontrol et:
 
 ```bash
-python "${CLAUDE_PLUGIN_ROOT}/scripts/revision_guard.py" \
+python "${CLAUDE_SKILL_DIR}/scripts/revision_guard.py" \
   --previous "round-01/analysis/report.json" --current "round-02/analysis/report.json" --threshold 2
 ```
 
@@ -115,9 +126,9 @@ python "${CLAUDE_PLUGIN_ROOT}/scripts/revision_guard.py" \
 ## G. Rapor ve zaman içindeki gelişim
 
 ```bash
-python "${CLAUDE_PLUGIN_ROOT}/scripts/build_html_report.py" --report "kor-hoca/round-01/analysis/report.json" --output "kor-hoca/round-01/analysis/index.html"
-python "${CLAUDE_PLUGIN_ROOT}/scripts/run_manifest.py" --reference "<reference.png>" --blend "<scene.blend>" --render-dir "kor-hoca/round-01" --report "kor-hoca/round-01/analysis/report.json" --output "kor-hoca/round-01/run-manifest.json"
-python "${CLAUDE_PLUGIN_ROOT}/scripts/track_progress.py" --reports "kor-hoca/round-01/analysis/report.json" "kor-hoca/round-02/analysis/report.json" --output-dir "kor-hoca/progress"
+python "${CLAUDE_SKILL_DIR}/scripts/build_html_report.py" --report "kor-hoca/round-01/analysis/report.json" --output "kor-hoca/round-01/analysis/index.html"
+python "${CLAUDE_SKILL_DIR}/scripts/run_manifest.py" --reference "<reference.png>" --blend "<scene.blend>" --render-dir "kor-hoca/round-01" --report "kor-hoca/round-01/analysis/report.json" --output "kor-hoca/round-01/run-manifest.json"
+python "${CLAUDE_SKILL_DIR}/scripts/track_progress.py" --reports "kor-hoca/round-01/analysis/report.json" "kor-hoca/round-02/analysis/report.json" --output-dir "kor-hoca/progress"
 ```
 
 HTML raporu çevrimdışı açılabilir. `progress.svg`, `progress.csv` ve `progress.md` gelişimi gösterir. Çoklu görünüş raporları kendi `multiview_report.json` dosyasındadır.
@@ -127,6 +138,8 @@ HTML raporu çevrimdışı açılabilir. `progress.svg`, `progress.csv` ve `prog
 `blind-hoca` ajanına referansları, `parts.json`, contact sheet, en iyi overlay/heatmap, `report.json` veya `multiview_report.json` ve mesh audit çıktısını ver.
 
 Her bulgu şu alanları içermeli: ID, öncelik (P0–P3), görünüş/bölge, referansta görülen, modeldeki fark, düzeltme görevi, güven seviyesi. En fazla 5 öncelikli görev yaz. Ana form düzelmeden mikro detay isteme.
+
+Alt ajan desteği yoksa (claude.ai sohbeti): `references/denetci-kurallari.md` dosyasını okuyup denetimi kendin, ayrı bir adım olarak yap. Raporun başına "Bağımsız alt ajan çalıştırılmadı; bu bir öz denetimdir" yaz. Aynı konuşmada modeli de sen ürettiysen bunu da belirt. Script kararından daha iyimser olma.
 
 ## Durdurma ve karar
 

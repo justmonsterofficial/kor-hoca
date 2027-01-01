@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "kor-hoca" / "scripts"))
 from compare_views import segment_foreground, normalize_mask, compare_masks
 
 

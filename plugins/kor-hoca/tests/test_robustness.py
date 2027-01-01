@@ -10,7 +10,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "kor-hoca" / "scripts"
 
 
 def write(path, image):

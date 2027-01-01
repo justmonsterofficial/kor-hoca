@@ -30,11 +30,12 @@ def main():
                 add(package,True,f"{version} (opencv-python distribution)")
             except Exception:
                 add(package,False,"not installed")
-    manifest=root/".claude-plugin"/"plugin.json"
-    try:
-        data=json.loads(manifest.read_text(encoding="utf-8"))
-        add("plugin_manifest",bool(data.get("name") and data.get("version")),f"{data.get('name')} {data.get('version')}")
-    except Exception as exc: add("plugin_manifest",False,exc)
+    manifest=root.parents[1]/".claude-plugin"/"plugin.json"
+    if manifest.is_file():  # absent when only the skill folder is loaded (claude.ai chat)
+        try:
+            data=json.loads(manifest.read_text(encoding="utf-8"))
+            add("plugin_manifest",bool(data.get("name") and data.get("version")),f"{data.get('name')} {data.get('version')}")
+        except Exception as exc: add("plugin_manifest",False,exc)
     config=root/"kor-hoca.config.json"
     try:
         cfg=json.loads(config.read_text(encoding="utf-8"))

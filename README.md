@@ -63,6 +63,21 @@ Güncellemek için `/plugin marketplace update kor-hoca-marketplace`, kaldırmak
 | Karar AMBER çıkıyor | Rapordaki gerekçeleri okuyun; şüphede bilinçli olarak GREEN verilmez. |
 | Arka plan karışık, maske bozuk | `--reference-mask mask.png` ile elle maske verin. |
 
+## claude.ai ve mobil uygulamada
+
+1. Tarayıcıda **claude.ai/plugins** sayfasını açın.
+2. **Ekle → Marketplace ekle** deyip `justmonsterofficial/kor-hoca` yazın, **kor-hoca** eklentisini kurun.
+3. Ayarlarda kod çalıştırma (Code execution) açık olsun.
+4. Sohbete referans görselini ve `.glb` modelini yükleyip "Kör Hoca ile denetle" yazın.
+
+Android uygulamasında Eklentiler sayfası yoktur; kurulumu tarayıcıdan yapın.
+
+| | Claude Code | claude.ai sohbeti |
+|---|---|---|
+| Ölçümler ve karar motoru | Aynı script'ler | Aynı script'ler |
+| `blind-hoca` bağımsız alt ajanı | Var | Yok, öz denetim yapılır |
+| Blender | Bilgisayarınızdaki | Sohbet ortamına kurulur (ağ ayarına bağlı, daha yavaş olabilir) |
+
 ## Özellikler
 
 - Tek veya çoklu referans görünüşüyle denetim.
@@ -104,7 +119,7 @@ Sadece denetim:
 Makine denetimi (Blender arka plan modu):
 
 ```bash
-blender -b asset.blend --python plugins/kor-hoca/scripts/mesh_audit.py -- --output mesh-audit.json
+blender -b asset.blend --python plugins/kor-hoca/skills/kor-hoca/scripts/mesh_audit.py -- --output mesh-audit.json
 ```
 
 ## Bilimsel/teknik sınırlar

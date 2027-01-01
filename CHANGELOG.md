@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0 — 2027-01-01
+
+- claude.ai sohbeti desteği: script'ler, ayar dosyası ve bağımlılıklar skill klasörüne taşındı (`plugins/kor-hoca/skills/kor-hoca/`).
+- Alt ajan olmayan ortam için etiketli öz denetim akışı.
+- CI: Python 3.9 için Ubuntu 24.04 çalıştırıcısı.
+
 ## 3.1.1 — 2027-01-01
 
 ### Düzeltilen

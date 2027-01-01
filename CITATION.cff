@@ -2,6 +2,6 @@ cff-version: 1.2.0
 message: "Please cite this software if it supports your work."
 title: "Kör Hoca: Blender Reference QA Plugin for Claude Code"
 type: software
-version: 3.1.1
+version: 3.2.0
 date-released: 2027-01-01
 license: MIT

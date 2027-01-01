@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-S = ROOT / "scripts"
+S = ROOT / "skills" / "kor-hoca" / "scripts"
 GRAY = (180, 180, 180, 255)
 
 
@@ -230,7 +230,7 @@ class EngineTests(unittest.TestCase):
 
 class ConfigAndDownstreamTests(Base):
     def test_thresholds_are_configurable(self):
-        cfg = json.loads((ROOT / "kor-hoca.config.json").read_text(encoding="utf-8"))
+        cfg = json.loads((ROOT / "skills" / "kor-hoca" / "kor-hoca.config.json").read_text(encoding="utf-8"))
         cfg["decision"]["warn"]["contour_f1_min"] = 1.01
         path = self.base / "cfg.json"
         path.write_text(json.dumps(cfg), encoding="utf-8")

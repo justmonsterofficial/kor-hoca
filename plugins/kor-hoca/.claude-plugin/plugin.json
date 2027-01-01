@@ -1,6 +1,6 @@
 {
   "name": "kor-hoca",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Rizeli bağımsız Blender referans denetçisi: çoklu görünüş, şekil metrikleri, mesh sağlığı, revizyon kontrolü ve HTML rapor.",
   "author": {
     "name": "Kör Hoca contributors"

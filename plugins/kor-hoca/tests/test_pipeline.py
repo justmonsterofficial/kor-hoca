@@ -3,7 +3,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
-S=ROOT/"scripts"
+S=ROOT / "skills" / "kor-hoca" / "scripts"
 
 class PipelineTests(unittest.TestCase):
     def setUp(self):

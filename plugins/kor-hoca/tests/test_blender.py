@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-S = ROOT / "scripts"
+S = ROOT / "skills" / "kor-hoca" / "scripts"
 BLENDER = os.environ.get("KOR_HOCA_BLENDER") or shutil.which("blender")
 BPY = os.environ.get("KOR_HOCA_BPY_PYTHON")
 

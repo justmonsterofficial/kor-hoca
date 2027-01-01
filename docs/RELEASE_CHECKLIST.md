@@ -10,4 +10,4 @@
 - [ ] Inspect sample reports for local paths or sensitive project details.
 - [ ] Publish repository as Public.
 - [ ] Confirm GitHub Actions passes.
-- [ ] Create release tag `v3.1.1` after validation.
+- [ ] Create release tag `v3.2.0` after validation.
