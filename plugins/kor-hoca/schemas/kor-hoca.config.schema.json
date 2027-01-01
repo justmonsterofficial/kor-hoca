@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "K\u00f6r Hoca configuration",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "render",
+    "review",
+    "comparison",
+    "paths",
+    "report"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "render": {
+      "type": "object",
+      "required": [
+        "resolution",
+        "azimuth_steps",
+        "elevations",
+        "projections"
+      ],
+      "properties": {
+        "resolution": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 2048
+        },
+        "azimuth_steps": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 24
+        },
+        "elevations": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "projections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ORTHO",
+              "PERSP"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "max_revision_rounds",
+        "regression_threshold_points",
+        "minimum_segmentation_confidence",
+        "max_priority_tasks"
+      ],
+      "properties": {
+        "max_revision_rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "regression_threshold_points": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_segmentation_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_priority_tasks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "normalized_size",
+        "mask_margin",
+        "score_weights"
+      ],
+      "properties": {
+        "normalized_size": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "mask_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "score_weights": {
+          "type": "object",
+          "required": [
+            "iou",
+            "contour_f1",
+            "boundary"
+          ],
+          "properties": {
+            "iou": {
+              "type": "number",
+              "minimum": 0
+            },
+            "contour_f1": {
+              "type": "number",
+              "minimum": 0
+            },
+            "boundary": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "paths": {
+      "type": "object",
+      "required": [
+        "evidence_root",
+        "reference_root",
+        "model_root"
+      ],
+      "properties": {
+        "evidence_root": {
+          "type": "string"
+        },
+        "reference_root": {
+          "type": "string"
+        },
+        "model_root": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "write_html",
+        "write_svg_progress",
+        "include_candidate_contact_sheet"
+      ],
+      "properties": {
+        "write_html": {
+          "type": "boolean"
+        },
+        "write_svg_progress": {
+          "type": "boolean"
+        },
+        "include_candidate_contact_sheet": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "warn": {
+          "type": "object",
+          "properties": {
+            "contour_f1_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "chamfer_px_max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hausdorff95_px_max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "iou_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bbox_aspect_min": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "critical": {
+          "type": "object",
+          "properties": {
+            "contour_f1_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "chamfer_px_max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hausdorff95_px_max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "iou_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bbox_aspect_min": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "scale_tolerance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "centroid_max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "chamfer_zero_score_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_candidates_for_red": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dropped_foreground_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

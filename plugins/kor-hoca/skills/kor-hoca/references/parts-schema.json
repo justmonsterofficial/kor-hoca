@@ -1,0 +1,15 @@
+{
+  "image_width": 1024,
+  "image_height": 1024,
+  "parts": [
+    {
+      "id": "main_body",
+      "label": "Ana gövde",
+      "parent": null,
+      "geometry_hint": "box / cylinder / arch / roof / custom",
+      "points": [[0.2, 0.3], [0.8, 0.3], [0.8, 0.8], [0.2, 0.8]],
+      "confidence": 0.85,
+      "notes": "Görünür dış sınırın yaklaşık poligonu."
+    }
+  ]
+}

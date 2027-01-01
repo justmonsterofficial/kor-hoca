@@ -1,0 +1,14 @@
+{
+  "name": "kor-hoca-marketplace",
+  "description": "Kör Hoca Blender görsel kalite denetimi eklentisi",
+  "owner": {
+    "name": "Kör Hoca maintainers"
+  },
+  "plugins": [
+    {
+      "name": "kor-hoca",
+      "source": "./plugins/kor-hoca",
+      "description": "Rizeli, bağımsız Blender referans denetçisi; siluet, mesh sağlığı, revizyon ve rapor araçları."
+    }
+  ]
+}

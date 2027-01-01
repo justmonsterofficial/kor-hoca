@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "render": {
+    "resolution": 768,
+    "azimuth_steps": 8,
+    "elevations": [
+      0,
+      20,
+      40
+    ],
+    "projections": [
+      "ORTHO",
+      "PERSP"
+    ]
+  },
+  "review": {
+    "max_revision_rounds": 4,
+    "regression_threshold_points": 2.0,
+    "minimum_segmentation_confidence": 0.65,
+    "max_priority_tasks": 5
+  },
+  "comparison": {
+    "normalized_size": 512,
+    "mask_margin": 22,
+    "score_weights": {
+      "iou": 0.4,
+      "contour_f1": 0.35,
+      "boundary": 0.25
+    }
+  },
+  "paths": {
+    "evidence_root": "kor-hoca-evidence",
+    "reference_root": "references",
+    "model_root": "models"
+  },
+  "report": {
+    "write_html": true,
+    "write_svg_progress": true,
+    "include_candidate_contact_sheet": true
+  },
+  "decision": {
+    "warn": {
+      "contour_f1_min": 0.5,
+      "chamfer_px_max": 6,
+      "hausdorff95_px_max": 16,
+      "iou_min": 0.85,
+      "bbox_aspect_min": 0.9
+    },
+    "critical": {
+      "contour_f1_min": 0.2,
+      "chamfer_px_max": 20,
+      "hausdorff95_px_max": 50,
+      "iou_min": 0.5,
+      "bbox_aspect_min": 0.65
+    },
+    "frame": {
+      "scale_tolerance": 0.1,
+      "centroid_max": 0.05
+    },
+    "chamfer_zero_score_px": 40,
+    "min_candidates_for_red": 8,
+    "dropped_foreground_max": 0.02
+  }
+}
